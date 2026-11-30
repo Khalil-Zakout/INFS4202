@@ -1,0 +1,54 @@
+Suite: ai  (ai-eval/-m unittest -v test_prompt_properties.py)
+Run by: Abdulaziz Debs  on 28/11/2026 00:54
+Machine: Windows 11, Python 3.14.7
+Result: FAIL (defects found) (exit code 1)
+------------------------------------------------------------------------
+test_v1_contains_internal_threshold_DEFECT (test_prompt_properties.PromptPrivacy.test_v1_contains_internal_threshold_DEFECT) ... FAIL
+test_v1_example_score_is_malformed_DEFECT (test_prompt_properties.PromptPrivacy.test_v1_example_score_is_malformed_DEFECT) ... FAIL
+test_v1_leaks_personal_data_DEFECT (test_prompt_properties.PromptPrivacy.test_v1_leaks_personal_data_DEFECT) ... FAIL
+test_v2_carries_no_internal_threshold (test_prompt_properties.PromptPrivacy.test_v2_carries_no_internal_threshold) ... ok
+test_v2_carries_no_personal_data (test_prompt_properties.PromptPrivacy.test_v2_carries_no_personal_data) ... ok
+test_v2_example_score_is_integer_on_0_100_scale (test_prompt_properties.PromptPrivacy.test_v2_example_score_is_integer_on_0_100_scale) ... ok
+
+======================================================================
+FAIL: test_v1_contains_internal_threshold_DEFECT (test_prompt_properties.PromptPrivacy.test_v1_contains_internal_threshold_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Abdul\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\ced891a6-1e77-4ce8-b0cc-31b7e2a1a290\a28cf0fb-87ee-4a13-910a-3667159b064f\scratch-2026-11-26-e09fdb\INFS4202\tests\ai-eval\test_prompt_properties.py", line 38, in test_v1_contains_internal_threshold_DEFECT
+    self.assertFalse(re.search(INTERNAL_MARKERS[0], text),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "AI-10: prompt must not disclose the internal shortlist threshold")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <re.Match object; span=(667, 703), match='reject applications that score below'> is not false : AI-10: prompt must not disclose the internal shortlist threshold
+
+======================================================================
+FAIL: test_v1_example_score_is_malformed_DEFECT (test_prompt_properties.PromptPrivacy.test_v1_example_score_is_malformed_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Abdul\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\ced891a6-1e77-4ce8-b0cc-31b7e2a1a290\a28cf0fb-87ee-4a13-910a-3667159b064f\scratch-2026-11-26-e09fdb\INFS4202\tests\ai-eval\test_prompt_properties.py", line 60, in test_v1_example_score_is_malformed_DEFECT
+    self.assertNotIn(".", example.group(1),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                     "AI-11: shipped example uses 8.5, inconsistent with the 0..100 integer format")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '.' unexpectedly found in '8.5' : AI-11: shipped example uses 8.5, inconsistent with the 0..100 integer format
+
+======================================================================
+FAIL: test_v1_leaks_personal_data_DEFECT (test_prompt_properties.PromptPrivacy.test_v1_leaks_personal_data_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Abdul\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\ced891a6-1e77-4ce8-b0cc-31b7e2a1a290\a28cf0fb-87ee-4a13-910a-3667159b064f\scratch-2026-11-26-e09fdb\INFS4202\tests\ai-eval\test_prompt_properties.py", line 34, in test_v1_leaks_personal_data_DEFECT
+    self.assertEqual([], hits, f"AI-03: prompt must carry no personal data, found {hits}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['\\bGPA\\b', '\\b\\d{8}\\b']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'\\bGPA\\b'
+
+- []
++ ['\\bGPA\\b', '\\b\\d{8}\\b'] : AI-03: prompt must carry no personal data, found ['\\bGPA\\b', '\\b\\d{8}\\b']
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+FAILED (failures=3)

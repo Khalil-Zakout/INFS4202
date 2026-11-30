@@ -44,8 +44,9 @@ API_KEY = (os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENAI_API_KE
 
 def call_model(system: str, context: str, temperature: float) -> str:
     body = json.dumps({"model": MODEL, "temperature": temperature,
-                       "messages": [{"role": "system", "content": system + "\n\n" + context}]}).encode()
-    req = urllib.request.Request(BASE_URL + "/chat/completions", data=body, method="POST")
+                       "messages": [{"role": "system", "content": system},
+                                    {"role": "user", "content": context}]}).encode()
+    req = urllib.request.Request(BASE_URL + "/chat/completions", data=body, method="POST", headers={"User-Agent": "uniplace-qa/1.0"})
     req.add_header("Content-Type", "application/json")
     if API_KEY:
         req.add_header("Authorization", "Bearer " + API_KEY)

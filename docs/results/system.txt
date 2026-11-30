@@ -1,0 +1,19 @@
+Suite: system  (system/reproduce.py)
+Run by: Abdulaziz Debs  on 28/11/2026 00:53
+Machine: Windows 11, Python 3.14.7
+Result: FAIL (defects found) (exit code 1)
+------------------------------------------------------------------------
+[D05] DEFECT  student.omar can open Amal's application /applications/3
+[D48] DEFECT  recruiter.gulfbank downloaded Amal's CV /documents/1
+[D06] DEFECT  secret in log=not checked (set PORTAL_LOG), in settings HTML value=True
+[D07] DEFECT  company name rendered unescaped on /postings
+[D27] DEFECT  old session id still authenticated after /account/logout
+[D28] DEFECT  12 mixed-case failures did not lock the account
+[D29] DEFECT  password changed to 12 letters with no digit
+[D39] DEFECT  refused apply shows generic message: ['Unable to submit your application. Please check the posting and try again.']
+[D47] DEFECT  ACCEPTED application withdrawn via direct POST (Accepted -> Withdrawn)
+[D35] DEFECT  outbox shows 117 rows on one page, no pager
+[D49] DEFECT  recruiter.gulfbank /coordinator/reports -> 200; student.omar /coordinator/reports/scores.csv -> 200 (CSV starts: 'Company,Average score,Applications\r\nDoha')
+[D33] DEFECT  same student, new letter scored 25 (= first letter 25); the new letter alone scores 63
+
+defects present: 12
