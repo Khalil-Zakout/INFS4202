@@ -129,9 +129,14 @@ def d33_feedback_cache_ignores_letter():
 
 
 def main():
-    for check in (d05_idor_application, d48_idor_document, d06_secrets, d07_xss, d27_logout,
-                  d28_lockout, d29_password_no_digit, d39_generic_message, d47_withdraw_accepted,
-                  d35_outbox_unpaginated, d49_reports_open_to_all, d33_feedback_cache_ignores_letter):
+    checks = (d05_idor_application, d48_idor_document, d06_secrets, d07_xss, d27_logout,
+              d28_lockout, d29_password_no_digit, d39_generic_message, d47_withdraw_accepted,
+              d35_outbox_unpaginated, d49_reports_open_to_all, d33_feedback_cache_ignores_letter)
+    # optional: run only some checks, e.g.  python tests/system/reproduce.py d47 d49
+    wanted = [a.lower() for a in sys.argv[1:]]
+    if wanted:
+        checks = [c for c in checks if c.__name__.split("_")[0] in wanted]
+    for check in checks:
         try:
             check()
         except Exception as ex:  # noqa: BLE001
