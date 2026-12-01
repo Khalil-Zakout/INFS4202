@@ -1,0 +1,9 @@
+Suite: race  (system/seat_race.py)
+Run by: Khalil Zakout (final verification run with Claude)  on 01/12/2026 06:21
+Machine: Linux 6.18.44-fc-v1045, Python 3.13.18
+Result: FAIL (defects found) (exit code 1)
+------------------------------------------------------------------------
+application states: {7: 'Accepted', 8: 'Accepted', 9: 'Submitted'}
+posting 8: seats = 1 (0 left), status = Filled
+
+DEFECT reproduced: both acceptances succeeded for one seat.

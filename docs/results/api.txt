@@ -1,0 +1,228 @@
+Suite: api  (api/-m unittest -v)
+Run by: Khalil Zakout (final verification run with Claude)  on 01/12/2026 06:26
+Machine: Linux 6.18.44-fc-v1045, Python 3.13.18
+Result: FAIL (defects found) (exit code 1)
+------------------------------------------------------------------------
+test_TC_ENG_ALLOW_01_three_months_with_transport (test_engine_contract.Allowance.test_TC_ENG_ALLOW_01_three_months_with_transport) ... ok
+test_TC_ENG_ALLOW_02_transport_at_exactly_30_hours_DEFECT (test_engine_contract.Allowance.test_TC_ENG_ALLOW_02_transport_at_exactly_30_hours_DEFECT) ... FAIL
+test_TC_ENG_ALLOW_03_no_transport_below_30_hours (test_engine_contract.Allowance.test_TC_ENG_ALLOW_03_no_transport_below_30_hours) ... ok
+test_TC_ENG_ALLOW_04_cap_includes_transport_DEFECT (test_engine_contract.Allowance.test_TC_ENG_ALLOW_04_cap_includes_transport_DEFECT) ... FAIL
+test_TC_ENG_ALLOW_05_late_penalty_started_weeks_and_cap (test_engine_contract.Allowance.test_TC_ENG_ALLOW_05_late_penalty_started_weeks_and_cap) ... ok
+test_TC_ENG_ALLOW_06_out_of_range_inputs_are_400 (test_engine_contract.Allowance.test_TC_ENG_ALLOW_06_out_of_range_inputs_are_400) ... ok
+test_TC_ENG_ALLOW_07_missing_lateDays_is_400_not_500_DEFECT (test_engine_contract.Allowance.test_TC_ENG_ALLOW_07_missing_lateDays_is_400_not_500_DEFECT) ... FAIL
+test_TC_ENG_ALLOW_08_month_end_start_is_one_whole_month_DEFECT (test_engine_contract.Allowance.test_TC_ENG_ALLOW_08_month_end_start_is_one_whole_month_DEFECT) ... FAIL
+test_TC_ENG_ELIG_01_all_rules_pass (test_engine_contract.Eligibility.test_TC_ENG_ELIG_01_all_rules_pass) ... ok
+test_TC_ENG_ELIG_02_gpa_equal_to_minimum_is_eligible_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_02_gpa_equal_to_minimum_is_eligible_DEFECT) ... FAIL
+test_TC_ENG_ELIG_03_credits_equal_to_minimum_is_eligible (test_engine_contract.Eligibility.test_TC_ENG_ELIG_03_credits_equal_to_minimum_is_eligible) ... ok
+test_TC_ENG_ELIG_04_transcript_valid_on_day_180_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_04_transcript_valid_on_day_180_DEFECT) ... FAIL
+test_TC_ENG_ELIG_05_transcript_day_181_invalid (test_engine_contract.Eligibility.test_TC_ENG_ELIG_05_transcript_day_181_invalid) ... ok
+test_TC_ENG_ELIG_06_cv_at_2mb_boundary_ok_over_refused (test_engine_contract.Eligibility.test_TC_ENG_ELIG_06_cv_at_2mb_boundary_ok_over_refused) ... ok
+test_TC_ENG_ELIG_07_probation_prior_internships_limit (test_engine_contract.Eligibility.test_TC_ENG_ELIG_07_probation_prior_internships_limit) ... ok
+test_TC_ENG_ELIG_08_gpa_out_of_domain_is_400_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_08_gpa_out_of_domain_is_400_DEFECT) ... FAIL
+test_TC_ENG_ELIG_09_unknown_standing_is_400_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_09_unknown_standing_is_400_DEFECT) ... FAIL
+test_TC_ENG_ELIG_10_missing_required_field_is_400_not_500_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_10_missing_required_field_is_400_not_500_DEFECT) ... FAIL
+test_TC_ENG_MATCH_01_all_required_no_nice_is_70_DEFECT (test_engine_contract.Match.test_TC_ENG_MATCH_01_all_required_no_nice_is_70_DEFECT) ... FAIL
+test_TC_ENG_MATCH_02_all_matched_is_100 (test_engine_contract.Match.test_TC_ENG_MATCH_02_all_matched_is_100) ... ok
+test_TC_ENG_MATCH_03_case_and_space_insensitive_DEFECT (test_engine_contract.Match.test_TC_ENG_MATCH_03_case_and_space_insensitive_DEFECT) ... FAIL
+test_TC_ENG_MATCH_04_half_rounds_up (test_engine_contract.Match.test_TC_ENG_MATCH_04_half_rounds_up) ... ok
+test_TC_ENG_MATCH_05_partial_required_and_nice (test_engine_contract.Match.test_TC_ENG_MATCH_05_partial_required_and_nice) ... ok
+test_TC_ENG_MATCH_06_empty_required_is_400 (test_engine_contract.Match.test_TC_ENG_MATCH_06_empty_required_is_400) ... ok
+test_TC_ENG_RANK_01_by_score_descending (test_engine_contract.Rank.test_TC_ENG_RANK_01_by_score_descending) ... ok
+test_TC_ENG_RANK_02_gpa_tiebreak_descending_DEFECT (test_engine_contract.Rank.test_TC_ENG_RANK_02_gpa_tiebreak_descending_DEFECT) ... FAIL
+test_TC_ENG_RANK_03_above_cut_has_exactly_seats_ids_DEFECT (test_engine_contract.Rank.test_TC_ENG_RANK_03_above_cut_has_exactly_seats_ids_DEFECT) ... FAIL
+test_TC_ENG_RANK_04_submittedAt_then_applicationId (test_engine_contract.Rank.test_TC_ENG_RANK_04_submittedAt_then_applicationId) ... ok
+test_TC_ENG_RANK_05_missing_seats_is_400_not_500_DEFECT (test_engine_contract.Rank.test_TC_ENG_RANK_05_missing_seats_is_400_not_500_DEFECT) ... FAIL
+test_TC_ENG_ROB_01_malformed_json_is_400 (test_engine_contract.Robustness.test_TC_ENG_ROB_01_malformed_json_is_400) ... ok
+test_TC_ENG_ROB_02_unknown_route_is_404 (test_engine_contract.Robustness.test_TC_ENG_ROB_02_unknown_route_is_404) ... ok
+test_TC_ENG_ROB_03_wrong_method_is_405 (test_engine_contract.Robustness.test_TC_ENG_ROB_03_wrong_method_is_405) ... ok
+test_TC_ENG_ROB_04_wrong_content_type_is_not_500_DEFECT (test_engine_contract.Robustness.test_TC_ENG_ROB_04_wrong_content_type_is_not_500_DEFECT) ... FAIL
+test_TC_ENG_SLOT_01_valid_weekday_slot (test_engine_contract.Schedule.test_TC_ENG_SLOT_01_valid_weekday_slot) ... ok
+test_TC_ENG_SLOT_02_exactly_120_minutes_is_valid_DEFECT (test_engine_contract.Schedule.test_TC_ENG_SLOT_02_exactly_120_minutes_is_valid_DEFECT) ... FAIL
+test_TC_ENG_SLOT_03_must_end_by_18_00_DEFECT (test_engine_contract.Schedule.test_TC_ENG_SLOT_03_must_end_by_18_00_DEFECT) ... FAIL
+test_TC_ENG_SLOT_04_back_to_back_is_allowed_DEFECT (test_engine_contract.Schedule.test_TC_ENG_SLOT_04_back_to_back_is_allowed_DEFECT) ... FAIL
+test_TC_ENG_SLOT_05_friday_is_rejected (test_engine_contract.Schedule.test_TC_ENG_SLOT_05_friday_is_rejected) ... ok
+test_TC_ENG_SLOT_06_real_overlap_is_rejected (test_engine_contract.Schedule.test_TC_ENG_SLOT_06_real_overlap_is_rejected) ... ok
+
+======================================================================
+FAIL: test_TC_ENG_ALLOW_02_transport_at_exactly_30_hours_DEFECT (test_engine_contract.Allowance.test_TC_ENG_ALLOW_02_transport_at_exactly_30_hours_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 219, in test_TC_ENG_ALLOW_02_transport_at_exactly_30_hours_DEFECT
+    self.assertAlmostEqual(3300.00, float(r.json["total"]), places=2,
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           msg=f"30h must earn transport: {r.text}")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3300.0 != 3000.0 within 2 places (300.0 difference) : 30h must earn transport: {"total":3000.00,"lines":[{"label":"Base allowance (1 months x 3000.00)","amount":3000.00},{"label":"Total","amount":3000.00}]}
+
+======================================================================
+FAIL: test_TC_ENG_ALLOW_04_cap_includes_transport_DEFECT (test_engine_contract.Allowance.test_TC_ENG_ALLOW_04_cap_includes_transport_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 231, in test_TC_ENG_ALLOW_04_cap_includes_transport_DEFECT
+    self.assertAlmostEqual(3000.00, float(r.json["total"]), places=2,
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           msg=f"cap must account for transport: {r.text}")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3000.0 != 3300.0 within 2 places (300.0 difference) : cap must account for transport: {"total":3300.00,"lines":[{"label":"Base allowance (1 months x 3500.00)","amount":3500.00},{"label":"Transport supplement (300.00 per month)","amount":300.00},{"label":"Monthly cap adjustment (cap 3000.00)","amount":-500.00},{"label":"Total","amount":3300.00}]}
+
+======================================================================
+FAIL: test_TC_ENG_ALLOW_07_missing_lateDays_is_400_not_500_DEFECT (test_engine_contract.Allowance.test_TC_ENG_ALLOW_07_missing_lateDays_is_400_not_500_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 252, in test_TC_ENG_ALLOW_07_missing_lateDays_is_400_not_500_DEFECT
+    self.assertEqual(400, call("/allowance", body).status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 400 != 500
+
+======================================================================
+FAIL: test_TC_ENG_ALLOW_08_month_end_start_is_one_whole_month_DEFECT (test_engine_contract.Allowance.test_TC_ENG_ALLOW_08_month_end_start_is_one_whole_month_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 247, in test_TC_ENG_ALLOW_08_month_end_start_is_one_whole_month_DEFECT
+    self.assertAlmostEqual(3000.00, float(r.json["total"]), places=2,
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           msg=f"{start}..{end} is one whole month: {r.text}")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3000.0 != 3100.0 within 2 places (100.0 difference) : 2027-01-31..2027-02-28 is one whole month: {"total":3100.00,"lines":[{"label":"Base allowance (1.03 months x 3000.00)","amount":3100.00},{"label":"Total","amount":3100.00}]}
+
+======================================================================
+FAIL: test_TC_ENG_ELIG_02_gpa_equal_to_minimum_is_eligible_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_02_gpa_equal_to_minimum_is_eligible_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 69, in test_TC_ENG_ELIG_02_gpa_equal_to_minimum_is_eligible_DEFECT
+    self.assertTrue(r.json["eligible"], f"GPA == minGpa must pass: {r.text}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : GPA == minGpa must pass: {"eligible":false,"reasons":["GPA 2.0 is below the minimum 2.0"]}
+
+======================================================================
+FAIL: test_TC_ENG_ELIG_04_transcript_valid_on_day_180_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_04_transcript_valid_on_day_180_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 78, in test_TC_ENG_ELIG_04_transcript_valid_on_day_180_DEFECT
+    self.assertTrue(r.json["eligible"], f"transcript on day 180 must be valid: {r.text}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : transcript on day 180 must be valid: {"eligible":false,"reasons":["Transcript issued on 2026-05-27 is not valid on 2026-11-22"]}
+
+======================================================================
+FAIL: test_TC_ENG_ELIG_08_gpa_out_of_domain_is_400_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_08_gpa_out_of_domain_is_400_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 94, in test_TC_ENG_ELIG_08_gpa_out_of_domain_is_400_DEFECT
+    self.assertEqual(400, call("/eligibility", elig(gpa=4.01)).status, "GPA 4.01 must be 400")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 400 != 200 : GPA 4.01 must be 400
+
+======================================================================
+FAIL: test_TC_ENG_ELIG_09_unknown_standing_is_400_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_09_unknown_standing_is_400_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 99, in test_TC_ENG_ELIG_09_unknown_standing_is_400_DEFECT
+    self.assertEqual(400, call("/eligibility", elig(standing="BAD")).status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 400 != 200
+
+======================================================================
+FAIL: test_TC_ENG_ELIG_10_missing_required_field_is_400_not_500_DEFECT (test_engine_contract.Eligibility.test_TC_ENG_ELIG_10_missing_required_field_is_400_not_500_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 105, in test_TC_ENG_ELIG_10_missing_required_field_is_400_not_500_DEFECT
+    self.assertEqual(400, call("/eligibility", body).status, f"missing {field} must be 400")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 400 != 500 : missing priorInternships must be 400
+
+======================================================================
+FAIL: test_TC_ENG_MATCH_01_all_required_no_nice_is_70_DEFECT (test_engine_contract.Match.test_TC_ENG_MATCH_01_all_required_no_nice_is_70_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 115, in test_TC_ENG_MATCH_01_all_required_no_nice_is_70_DEFECT
+    self.assertEqual(70, r.json["score"], f"empty nice-to-have must add 0: {r.text}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 70 != 100 : empty nice-to-have must add 0: {"score":100,"matchedRequired":["Java","SQL","Spring"],"missingRequired":[],"matchedNiceToHave":[]}
+
+======================================================================
+FAIL: test_TC_ENG_MATCH_03_case_and_space_insensitive_DEFECT (test_engine_contract.Match.test_TC_ENG_MATCH_03_case_and_space_insensitive_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 125, in test_TC_ENG_MATCH_03_case_and_space_insensitive_DEFECT
+    self.assertEqual(70, r.json["score"], f"case/space-insensitive match expected: {r.text}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 70 != 30 : case/space-insensitive match expected: {"score":30,"matchedRequired":[],"missingRequired":["Java","sql"],"matchedNiceToHave":[]}
+
+======================================================================
+FAIL: test_TC_ENG_RANK_02_gpa_tiebreak_descending_DEFECT (test_engine_contract.Rank.test_TC_ENG_RANK_02_gpa_tiebreak_descending_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 154, in test_TC_ENG_RANK_02_gpa_tiebreak_descending_DEFECT
+    self.assertEqual([2, 3, 1], r.json["ranked"], f"GPA must break ties descending: {r.text}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [2, 3, 1] != [1, 3, 2]
+
+First differing element 0:
+2
+1
+
+- [2, 3, 1]
+?  ^     ^
+
++ [1, 3, 2]
+?  ^     ^
+ : GPA must break ties descending: {"ranked":[1,3,2],"aboveCut":[1,3,2]}
+
+======================================================================
+FAIL: test_TC_ENG_RANK_03_above_cut_has_exactly_seats_ids_DEFECT (test_engine_contract.Rank.test_TC_ENG_RANK_03_above_cut_has_exactly_seats_ids_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 159, in test_TC_ENG_RANK_03_above_cut_has_exactly_seats_ids_DEFECT
+    self.assertEqual(1, len(r.json["aboveCut"]), f"aboveCut must hold exactly 'seats' ids: {r.text}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : aboveCut must hold exactly 'seats' ids: {"ranked":[2,3,1],"aboveCut":[2,3]}
+
+======================================================================
+FAIL: test_TC_ENG_RANK_05_missing_seats_is_400_not_500_DEFECT (test_engine_contract.Rank.test_TC_ENG_RANK_05_missing_seats_is_400_not_500_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 167, in test_TC_ENG_RANK_05_missing_seats_is_400_not_500_DEFECT
+    self.assertEqual(400, call("/rank", {"candidates": [candidate(1, 50, 3.0, self.T)]}).status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 400 != 500
+
+======================================================================
+FAIL: test_TC_ENG_ROB_04_wrong_content_type_is_not_500_DEFECT (test_engine_contract.Robustness.test_TC_ENG_ROB_04_wrong_content_type_is_not_500_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 270, in test_TC_ENG_ROB_04_wrong_content_type_is_not_500_DEFECT
+    self.assertNotEqual(500, call("/eligibility", raw=b'{}', content_type="text/plain").status)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 500 == 500
+
+======================================================================
+FAIL: test_TC_ENG_SLOT_02_exactly_120_minutes_is_valid_DEFECT (test_engine_contract.Schedule.test_TC_ENG_SLOT_02_exactly_120_minutes_is_valid_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 189, in test_TC_ENG_SLOT_02_exactly_120_minutes_is_valid_DEFECT
+    self.assertTrue(r.json["valid"], f"120 minutes is within 15..120: {r.text}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : 120 minutes is within 15..120: {"valid":false,"conflicts":["Duration must be between 15 and 120 minutes"]}
+
+======================================================================
+FAIL: test_TC_ENG_SLOT_03_must_end_by_18_00_DEFECT (test_engine_contract.Schedule.test_TC_ENG_SLOT_03_must_end_by_18_00_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 193, in test_TC_ENG_SLOT_03_must_end_by_18_00_DEFECT
+    self.assertFalse(r.json["valid"], f"interview ending after 18:00 must be invalid: {r.text}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : interview ending after 18:00 must be invalid: {"valid":true,"conflicts":[]}
+
+======================================================================
+FAIL: test_TC_ENG_SLOT_04_back_to_back_is_allowed_DEFECT (test_engine_contract.Schedule.test_TC_ENG_SLOT_04_back_to_back_is_allowed_DEFECT)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/run/infs4202/tests/api/test_engine_contract.py", line 198, in test_TC_ENG_SLOT_04_back_to_back_is_allowed_DEFECT
+    self.assertTrue(r.json["valid"], f"a slot starting when another ends must not overlap: {r.text}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : a slot starting when another ends must not overlap: {"valid":false,"conflicts":["Overlaps with an interview of the recruiter (10:00-11:00)"]}
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.068s
+
+FAILED (failures=18)

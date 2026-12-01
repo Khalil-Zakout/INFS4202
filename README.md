@@ -1,3 +1,23 @@
+# UniPlace acceptance testing — UniPlace QA Team (INFS4202, Fall 2026)
+
+Khalil Zakout (60314057) · Monir Skaik (60314058) · Abdulaziz Debs (60309913). This repository is the vendor's
+UniPlace delivery (commit *Initial import*, kept untouched) plus our test work. Where to find it:
+
+| What | Where |
+| --- | --- |
+| Final report (PDF) | [`docs/final-report.pdf`](docs/final-report.pdf) |
+| Test strategy, roles, Git workflow, dated change log | [`docs/test-strategy.md`](docs/test-strategy.md) |
+| 67 designed test cases with traceability | [`docs/test-cases.md`](docs/test-cases.md) |
+| Automated tests: how to run each suite, results | [`tests/README.md`](tests/README.md) · dated outputs in [`docs/results/`](docs/results/) |
+| 52 defect reports | GitHub Issues (titles start with `[D01]`...`[D52]`) · index: [`docs/issues/INDEX.md`](docs/issues/INDEX.md) |
+| AI usage log | [`docs/ai-usage-log.md`](docs/ai-usage-log.md) |
+| Presentation | [`docs/presentation.pptx`](docs/presentation.pptx) |
+
+Quick start: `./start.sh --reset` (Windows `.\start.cmd --reset`), then `python tests/run_all.py`.
+The vendor's original README follows.
+
+---
+
 # UniPlace: Internship & Placement Portal
 
 UniPlace is the internship and placement system delivered by Halcyon Campus Software to the university. This

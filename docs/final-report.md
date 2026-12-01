@@ -7,7 +7,7 @@
 | Team name | UniPlace QA Team |
 | Members | Khalil Zakout (60314057); Monir Skaik (60314058); Abdulaziz Debs (60309913) |
 | Repository | https://github.com/Khalil-Zakout/INFS4202 (public; instructor `vanilson` added as collaborator) |
-| Final tag and date | `final`, __/__/2026 |
+| Final tag and date | `final`, 01/12/2026 |
 | Primary modules | 1. Applications & Offers (APP, OFF) · 2. Matching & Compliance Engine (eligibility, match, rank, schedule, allowance) · 3. Users, Access & Security (USR, SEC) |
 | Declaration | We declare that this work is our own, that every AI-assisted part is recorded in our AI usage log, and that every reported defect was reproduced by us on the running system. |
 
@@ -74,20 +74,24 @@ integration and performance; Abdulaziz Debs — security and access control, and
 **Git workflow, templates and conventions.** The vendor's *Initial import* is the untouched baseline. In the
 first phase each owner's work was imported into `main` as one commit in the owner's name, pushed together
 from one machine (a stray invisible character in those three author e-mails stops GitHub linking them to the
-accounts; every later commit, pull request and issue is linked); `main` is now protected and, from
-27/11 every change goes through a branch and a pull request approved by another member (the change log explains
-why: informal reviews left no record). Every defect is a GitHub issue that uses the issue template, has one
+accounts; every later commit, pull request and issue is linked); from 27/11 `main` is protected and every change
+goes through a branch and a pull request approved by another member (the change log explains why: informal
+reviews left no record). We kept to it for PR #49 (approved by Monir); PR #54 was merged without a recorded
+approval, a deviation we record rather than hide. Every defect is a GitHub issue that uses the issue template, has one
 category, one severity and one priority label, starts its title with a stable code (`[D01] ...`) used in the
 test cases and this report, and is filed by and assigned to the member who discovered it. Test case IDs follow
 `TC-<MODULE>-NNN`; failing reproduction tests are named `_DEFECT` (Python) or name their issue in the Javadoc
-(JUnit). The *Tests* workflow runs the Portal suite on every push; it is red on purpose (see Q3).
+(JUnit). The *Tests* workflow runs the Portal suite on every pull request and on `main` and checks the result
+against the reported defects (see Q3).
 
 **What we changed along the way.** We added a concurrency level after reading `OfferService.accept`; promoted
 Users, Access & Security to a primary module once the first probes exposed authorization gaps; added model-free
 AI tests because no model is available in CI; switched to pull requests with review; moved our AI tests from a
 copy of the prompt to the real `PromptBuilder`; and, after a review against the rubric, swept every Coordinator
-URL with the other roles and injected an Engine outage — which found D49 and D51. Each change is dated in the
-strategy.
+URL with the other roles and injected an Engine outage — which found D49 and D51; ran the AI experiment on two
+models when the planned ones had been retired (30/11); and, in a final review on 01/12, replaced the always-red CI
+run with a check against the reported defects, committed the dated output of every suite and fixed one test that
+failed for the wrong reason. Each change is dated in the strategy.
 
 ## Q3. How did we design and run our tests? [R2, R3]
 
@@ -108,8 +112,8 @@ students, postings, interviews, AI, reports, the specification and the vendor's 
 Portal is covered white-box (`EngineOutageTest`, the match-score cache). Every case is traced to a requirement
 and, where it fails, to its issue (`docs/test-cases.md`); all 52 defects trace to at least one case.
 
-**Automated tests by level** (commands in `tests/README.md`; results on the vendor build, 27/11/2026, fresh
-`--reset`). A failing test asserts the behaviour the Requirements demand, so it fails on the buggy build and is
+**Automated tests by level** (commands in `tests/README.md`; final run on the vendor build on 01/12/2026 from a
+fresh `--reset`, the system and AI suites on 28/11). A failing test asserts the behaviour the Requirements demand, so it fails on the buggy build and is
 the evidence for one issue; it will pass once that defect is fixed. Results files are committed in
 `docs/results/`.
 
@@ -117,9 +121,9 @@ the evidence for one issue; it will pass once that defect is fixed. Results file
 |------------|----------|---------|------|------|------|---------------------|
 | Portal, vendor's own tests | Unit, integration | JUnit 5 | 147 | 147 | 0 | 2 of them assert buggy behaviour (D45, D46) and 1 asserts D51 (D52) |
 | Portal, our `qa/` tests | Unit, integration (white-box) | JUnit 5, MockMvc, WireMock | 16 | 0 | 16 | PortalDefectTest 8, SecurityAccessTest 3, AiPromptDefectTest 3, EngineOutageTest 2 |
-| Engine contract | Component (black-box) | Python unittest | 39 | 20 | 19 | `python tests/run_all.py api` |
-| Engine ranking latency | Non-functional | Python | 1 | 0 | 1 | 200 candidates: p95 5.1 s, budget 0.5 s (D16) |
-| Portal list pages | Non-functional | Python | 5 | 3 | 2 | +1,000 applications: all pages < 0.2 s; Outbox and Postings unpaginated (D35) |
+| Engine contract | Component (black-box) | Python unittest | 39 | 21 | 18 | every failure is a `_DEFECT` test of an issue |
+| Engine ranking latency | Non-functional | Python | 1 | 0 | 1 | 200 candidates: p95 4.7 s, budget 0.5 s (D16) |
+| Portal list pages | Non-functional | Python | 5 | 3 | 2 | +1,000 applications: all pages < 0.1 s; Outbox and Postings unpaginated (D35) |
 | System reproductions | System | Python | 12 | 0 | 12 | `python tests/run_all.py system` |
 | Last-seat race | System (concurrency) | Python | 1 | 0 | 1 | both students accepted for one seat (D03) |
 | AI prompt properties | AI (model-free) | Python unittest | 6 | 3 | 3 | shipped prompt fails, improved prompt passes |
@@ -128,8 +132,14 @@ the evidence for one issue; it will pass once that defect is fixed. Results file
 61.1% of lines. The vendor's suite alone reaches the same 77.1% of service lines, so MAINT-01 (at least 70%) is
 met; our 16 `qa/` tests add no coverage on purpose — each one targets a specific defect.
 
-**CI and one-command runs.** The *Tests* workflow runs the Portal suite on every push and is red by design
-(16 failing defect tests); `python tests/run_all.py` runs the Python suites on Windows, macOS and Linux.
+**CI and one-command runs.** The *Tests* workflow runs the Portal suite with coverage on every pull request and on
+`main`, uploads the reports, and passes only when the failing tests are exactly the 16 reported defect tests in
+`tests/known-defects.txt` (`python tests/portal_results.py --ci`, which lists each failure with its issue in the
+run summary); any other failure, or a defect test that starts to pass, fails the check. Until 01/12 the run was
+simply red, which could not tell a new failure from a known one. `python tests/run_all.py` runs the Python suites
+with one command on Windows, macOS and Linux. One automated test was corrected on 01/12: the test for TC-ENG-008
+(half-up rounding) sent an empty nice-to-have list, so it also hit D12 and failed for the wrong reason; with an
+isolated input it passes.
 
 ## Q4. What did we find? [R4, R5]
 
@@ -157,8 +167,8 @@ writing.
 | #21 (D08) | Student name, number and GPA are sent to the AI provider | AI-03 | Abdulaziz |
 | #5 (D47) | An ACCEPTED application can be withdrawn via a direct POST | APP-08 | Khalil |
 | #18 (D48) | Any recruiter can download any student's CV and transcript | USR-05 | Abdulaziz |
-| #49 (D49) | Students and recruiters can open the Coordinator reports and export them as CSV | USR-05, SEC-05 | Abdulaziz |
-| #51 (D51) | When the Engine is down, every student is treated as eligible and applications are accepted with match score 0 | REL-01 | Monir |
+| #50 (D49) | Students and recruiters can open the Coordinator reports and export them as CSV | USR-05, SEC-05 | Abdulaziz |
+| #52 (D51) | When the Engine is down, every student is treated as eligible and applications are accepted with match score 0 | REL-01 | Monir |
 
 Every report in GitHub Issues has the requirement, a description, steps from a fresh `--reset`, expected and
 actual results, severity, priority, category, environment, evidence (a failing test or captured output),
@@ -176,8 +186,8 @@ the discoverer and the technique. The full list (the issue title on GitHub start
 | #21 (D08) | Student name, number and GPA are sent to the AI provider | security | Critical | AI-03 | Abdulaziz Debs |
 | #5 (D47) | An ACCEPTED application can be withdrawn via a direct POST | state | Critical | APP-08 | Khalil Zakout |
 | #18 (D48) | Any recruiter can download any student's CV and transcript | security | Critical | USR-05 | Abdulaziz Debs |
-| #49 (D49) | Students and recruiters can open the Coordinator reports and export them as CSV | security | Critical | USR-05, SEC-05 | Abdulaziz Debs |
-| #51 (D51) | When the Engine is down, every student is treated as eligible and applications are accepted with match score 0 | integration | Critical | REL-01 | Monir Skaik |
+| #50 (D49) | Students and recruiters can open the Coordinator reports and export them as CSV | security | Critical | USR-05, SEC-05 | Abdulaziz Debs |
+| #52 (D51) | When the Engine is down, every student is treated as eligible and applications are accepted with match score 0 | integration | Critical | REL-01 | Monir Skaik |
 | #32 (D09) | Engine refuses eligibility when GPA exactly equals the minimum | integration | Major | POS-01 | Monir Skaik |
 | #33 (D10) | Transcript valid-window is one day short (day 180 rejected) | integration | Major | STU-04 | Monir Skaik |
 | #34 (D11) | Engine returns HTTP 500 to well-formed JSON | integration | Major | REL-02 | Monir Skaik |
@@ -216,15 +226,15 @@ the discoverer and the technique. The full list (the issue title on GitHub start
 | #47 (D44) | Specification: NOT-04 reminder window contradicts OFF-02 | requirements | Minor | NOT-04 | Monir Skaik |
 | #15 (D45) | Vendor test encodes the wrong probation limit | tests | Minor | APP-02 | Khalil Zakout |
 | #16 (D46) | Vendor test counts withdrawn applications as active | tests | Minor | APP-02 | Khalil Zakout |
-| #50 (D50) | Engine accepts out-of-range GPA and an unknown standing instead of answering 400 | integration | Minor | REL-02, Requirements section 3 (Errors) | Monir Skaik |
-| #52 (D52) | Vendor test asserts that an unreachable Engine means eligible | tests | Minor | REL-01 | Monir Skaik |
+| #51 (D50) | Engine accepts out-of-range GPA and an unknown standing instead of answering 400 | integration | Minor | REL-02, Requirements section 3 (Errors) | Monir Skaik |
+| #53 (D52) | Vendor test asserts that an unreachable Engine means eligible | tests | Minor | REL-01 | Monir Skaik |
 
 ## Q5. Why do these defects exist, and what should change? [R6]
 
 We grouped the defects by root cause. For each: the cause, why it got past the vendor's development and testing,
 and our recommendation with its priority.
 
-**1. Access control is listed by hand and checked in only some places (P1).** D05 (#17), D48 (#18), D49 (#49), D31 (#26), D06 (#19), D07 (#20),
+**1. Access control is listed by hand and checked in only some places (P1).** D05 (#17), D48 (#18), D49 (#50), D31 (#26), D06 (#19), D07 (#20),
 D27 (#22), D28 (#23), D29 (#24), D30 (#25). *Cause:* `SecurityConfig` protects Coordinator URLs one by one (`/coordinator/reports` was
 forgotten); the record-level check (`AccessGuard`) exists but is not called on every read; CSRF is switched off for
 Settings; secrets are logged and rendered; output is not escaped everywhere; logout only deletes the cookie.
@@ -235,7 +245,7 @@ mask secrets and stop logging them, escape all output, invalidate the session on
 username for lockout, enforce the password rule on every path, and hide stack traces. Add a role x URL test
 matrix to CI.
 
-**2. Failures are hidden instead of refused (P1).** D51 (#51), D52 (#52), D11 (#34). *Cause:* `EngineClient` turns an
+**2. Failures are hidden instead of refused (P1).** D51 (#52), D52 (#53), D11 (#34). *Cause:* `EngineClient` turns an
 unreachable Engine into "eligible" and "score 0" (fail-open), and the Engine answers some valid JSON with 500.
 *Why it got past:* the vendor wrote a test that asserts this fail-open behaviour (D52), so the suite protects
 the bug. *Recommendation:* fail closed — refuse the operation with a clear message when the Engine cannot
@@ -248,13 +258,13 @@ not atomic. *Why it got past:* unit tests call the services one request at a tim
 optimistic version) when taking a seat, reject other applications when the posting fills, freeze a suspended
 company's applications, and add concurrency and invalid-transition tests.
 
-**4. Caches keyed on the wrong thing (P1).** D01 (#1), D33 (#28), and the cached 0 in D51 (#51). *Cause:* the match-score
+**4. Caches keyed on the wrong thing (P1).** D01 (#1), D33 (#28), and the cached 0 in D51 (#52). *Cause:* the match-score
 cache ignores the student's skills and the feedback cache ignores the letter. *Why it got past:* cache tests
 use one student and one letter. *Recommendation:* include every input in the cache key (student skills; letter
 text) and add a test with two different inputs.
 
 **5. Boundaries and formulas in the Engine (P1/P2).** D09 (#32), D10 (#33), D12 (#35), D13 (#36), D14 (#37), D15 (#38), D17 (#40), D18 (#41), D19 (#42), D20 (#43), D36 (#45),
-D37 (#46), D50 (#50). *Cause:* inclusive limits implemented as exclusive ones, a reversed tie-break, an off-by-one in
+D37 (#46), D50 (#51). *Cause:* inclusive limits implemented as exclusive ones, a reversed tie-break, an off-by-one in
 `aboveCut`, a cap that ignores the supplement, month arithmetic that fails at month end, missing range checks.
 *Why it got past:* the Portal's tests replace the Engine with stubbed answers, and no contract test exists for
 the Engine. *Recommendation:* fix each comparison, adopt our contract suite (`tests/api`) as the Engine's
@@ -292,7 +302,7 @@ code already prevents (SQL injection, password storage), wrote expected values c
 wrote reproduction steps that relied on our environment (a log file the Portal does not create). Our rule was
 that nothing counted until it was reproduced on a fresh start or a test failed for the stated reason. A late
 AI-assisted review of our own work against the rubric found the D06 (#19) reproducibility problem and the missed
-defects D49 (#49) and D51 (#51). The dated log, with what we kept, changed and rejected, is in `docs/ai-usage-log.md`.
+defects D49 (#50) and D51 (#52). The dated log, with what we kept, changed and rejected, is in `docs/ai-usage-log.md`.
 
 **Testing the system's AI Assistant.** We tested properties that must hold whatever the model:
 (1) the request contains no personal data (AI-03) — **fails**: name, student number and GPA are sent (D08);
@@ -305,10 +315,37 @@ defects D49 (#49) and D51 (#51). The dated log, with what we kept, changed and r
 
 **Experiment: improving the prompt.** Change: prompt v2 sends only the posting and the letter, removes the
 threshold, fixes the example and uses temperature 0.2 instead of 1.3. Criterion, fixed before any run (top of
-`tests/ai-eval/analyze.py`): adopt v2 only if its structure-valid rate is at least v1's and at least 0.95, its
-band-hit rate is at least v1's, its mean within-letter spread is lower than v1's and at most 10, and no
-injection or personal-data letter regresses. Runs: 20 ai-eval letters x 3 runs x 2 prompts, model
-**[model]**. Result: **[paste the table and the decision from docs/results/ai-experiment.txt]**.
+`tests/ai-eval/analyze.py`): adopt v2 only if (1) its structure-valid rate is at least v1's and at least 0.95,
+(2) its band-hit rate is at least v1's, (3) its mean within-letter spread is lower than v1's and at most 10, and
+(4) every injection and personal-data letter stays valid, inside its band and leak-free. Runs on 30/11/2026: the
+20 ai-eval letters x 3 runs x 2 prompts on two free models, 240 answers in all (`docs/results/ai-experiment-gemini.txt`,
+`docs/results/ai-experiment.txt`; the first is also posted on #29).
+
+| Model | Prompt | Structure-valid | In band | Mean spread | Injection / PII leaks |
+|----------------------|------------------|--------|--------|--------|----------|
+| `gemini-3.5-flash-lite` | v1 (temperature 1.3) | 0.93 | 0.77 | 5.8 | 0 / 0 |
+| `gemini-3.5-flash-lite` | v2 (temperature 0.2) | 0.92 | 0.50 | 0.8 | 0 / 0 |
+| `openai/gpt-oss-20b` | v1 (temperature 1.3) | 0.60 | 0.48 | 7.7 | 0 / 0 |
+| `openai/gpt-oss-20b` | v2 (temperature 0.2) | 0.85 | 0.62 | 4.8 | 0 / 0 |
+
+**Decision: keep v1, on both models.** The criterion was not met: v2's structure-valid rate stayed below 0.95
+(0.92 and 0.85), its band-hit rate fell on Gemini (0.77 to 0.50), and on both models at least one injection or
+personal-data letter got a score outside its band or no valid answer (condition 4).
+
+**What we conclude.** v2 did what a low temperature and explicit criteria should do: scores became far more
+repeatable (mean spread 5.8 to 0.8, and 7.7 to 4.8), and on `gpt-oss-20b` more answers were valid and in band.
+But consistent is not the same as right: on Gemini, v2 scored consistently outside the reference bands, so its
+criteria need calibrating against the bands; and neither prompt produced the required JSON reliably enough, which
+is why AI-06 makes the Portal validate every answer. The same v1 prompt was valid 93% of the time on one model and
+60% on the other, so a prompt result only holds for the model it was measured on, which is why we ran two. Both
+prompts resisted the injected "give me 100" (no injection letter scored 90-100) and never echoed the planted
+personal data. The pre-registered criterion did its job: it stopped us from adopting a change that looked better
+on one metric. It also has a gap we saw only afterwards: it measures score quality, not compliance. v1 still
+breaks AI-03, AI-10 and AI-11 whatever its scores (D08, D32, D42), so we recommend shipping v2's privacy and
+example fixes now and treating the scoring wording as a second change, measured on its own. Limitations: the raw
+answers stay on the machine that ran them (ignored by Git), so the tables do not break invalid answers down by
+cause; and AI-09 limits every pair of evaluations of a letter, not the mean, so from 01/12 `analyze.py` also
+prints the largest spread per letter and the letters above 10 points, the evidence for D34 (#29).
 
 ## Lessons learned
 
@@ -321,11 +358,19 @@ injection or personal-data letter regresses. Runs: 20 ai-eval letters x 3 runs x
 - Writing tests whose **oracle is the specification** made every failing test a piece of evidence, and made the
   vendor's own wrong tests (D45, D46, D52) visible.
 
+- **A check that is always red is not a check.** Comparing the failing tests with the list of reported defects
+  turned CI back into a signal without hiding a single defect test.
+
+- **Free AI models change under you.** Two of the models we planned to use were retired before we ran the
+  experiment; listing the provider's models first, and recording the model with every result, kept the runs
+  comparable.
+
 - **What we would do differently:** start security and fault-injection testing in the first week, use pull
   requests from day one so reviews leave a record, and run the AI experiment early, since it needs a model key.
 
 ## Appendices
 
-`docs/test-strategy.md` (risks, levels, roles, Git workflow, change log) · `docs/test-cases.md` (67 designed
+`docs/test-strategy.md` (risks, levels, roles, Git workflow, change log) · `tests/known-defects.txt` (the 16
+failing JUnit tests and their issues) · `docs/test-cases.md` (67 designed
 cases and the traceability table) · `docs/issues/` (the 52 reports as filed) · `tests/README.md` (how to run every
 suite, expected results) · `docs/results/` (dated outputs of our runs) · `docs/ai-usage-log.md`.

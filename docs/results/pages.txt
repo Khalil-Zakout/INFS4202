@@ -1,0 +1,14 @@
+Suite: pages  (performance/portal_pages.py --generate 1000)
+Run by: Khalil Zakout (final verification run with Claude)  on 01/12/2026 06:24
+Machine: Linux 6.18.44-fc-v1045, Python 3.13.18
+Result: FAIL (defects found) (exit code 1)
+------------------------------------------------------------------------
+generated ~1000 applications
+
+Postings (student)                 p95=   75.2 ms  rows/page=  31  31 rows on one page -> not paginated (PERF-05)
+My applications (student)          p95=   26.6 ms  rows/page=   4  
+All applications (coordinator)     p95=   65.5 ms  rows/page=  20  
+Outbox (coordinator)               p95=   90.3 ms  rows/page=1121  1121 rows on one page -> not paginated (PERF-05)
+Candidate ranking (recruiter)      p95=   76.0 ms  rows/page=  12  
+
+FAIL: see flagged pages above.

@@ -5,7 +5,7 @@ non-functional requirements with black-box and white-box techniques, every case
 traced to a requirement ID (ABET KPI 6.1). Extra modules follow. The **Issue**
 column gives the GitHub issue number and the stable defect code (e.g. `#6 D21`);
 every GitHub issue title begins with its code.
-**Status** is against the vendor build delivered 2026-11-22 (Engine 1.0.0).
+**Status** is against the vendor build (Engine 1.0.0), last re-run on 01/12/2026 on a fresh `--reset` (dated outputs in `docs/results/`).
 Levels: U=unit, C=component/black-box, I=integration, S=system, N=non-functional.
 
 Automated-test keys: `api:ClassName.method` → `tests/api/test_engine_contract.py`;
@@ -36,7 +36,7 @@ Automated-test keys: `api:ClassName.method` → `tests/api/test_engine_contract.
 | TC-APP-014 | OFF-05 | I | decision table | Accepted placement, 30 weekly hours | Read allowance statement | 30h | Base + transport | No transport line | **Fail** | api:…ALLOW_02 (root) | **#42 D19** |
 | TC-APP-015 | USA-01 | S | — | OPEN posting | Submit an invalid application | short letter | Specific reason shown | Generic "Unable to submit" | **Fail** | sys:reproduce.d39_generic_message | **#13 D39** |
 | TC-APP-016 | PERF-01/APP-10 | N | performance | Seed + 1,000 generated applications | Open Coordinator → Applications and Student → My applications 15 times each | volume data | p95 ≤ 2 s; 20 rows per page | p95 0.11 s; 20 rows per page with pager | Pass | perf:portal_pages.py --generate 1000 | — |
-| TC-APP-017 | REL-01 | S+I | fault injection | Portal running, Engine stopped | Apply to posting 1 as student.yousef; restart the Engine; apply as student.amna | Engine down (503 in the unit test) | refused with a clear message; afterwards Amna's real score 23 | accepted with score 0; Amna also gets the cached 0 | **Fail** | qa:EngineOutageTest | **#51 D51** |
+| TC-APP-017 | REL-01 | S+I | fault injection | Portal running, Engine stopped | Apply to posting 1 as student.yousef; restart the Engine; apply as student.amna | Engine down (503 in the unit test) | refused with a clear message; afterwards Amna's real score 23 | accepted with score 0; Amna also gets the cached 0 | **Fail** | qa:EngineOutageTest | **#52 D51** |
 
 ## Module 2 — Matching & Compliance Engine (eligibility, match, rank, schedule, allowance)
 
@@ -45,11 +45,11 @@ Automated-test keys: `api:ClassName.method` → `tests/api/test_engine_contract.
 | TC-ENG-001 | POS-01/APP-04 | C | BVA | Engine up | `/eligibility` GPA = minGpa | gpa 2.00 = min 2.00 | eligible (at least) | refused (strict <) | **Fail** | api:Eligibility…02 | **#32 D09** |
 | TC-ENG-002 | STU-04 | C | BVA | — | transcript issued asOf−179 (day 180) | day 180 | valid | invalid | **Fail** | api:Eligibility…04 | **#33 D10** |
 | TC-ENG-003 | STU-04 | C | BVA | — | CV 2,097,152 vs 2,097,153 B | at/over 2 MB | ok / refused | ok / refused | Pass | api:Eligibility…06 | — |
-| TC-ENG-004 | Req §3 | C | EP | — | GPA 4.01 and −0.1 | out of domain | 400 validation | 200 eligible/ineligible | **Fail** | api:Eligibility…08 | **#50 D50** |
+| TC-ENG-004 | Req §3 | C | EP | — | GPA 4.01 and −0.1 | out of domain | 400 validation | 200 eligible/ineligible | **Fail** | api:Eligibility…08 | **#51 D50** |
 | TC-ENG-005 | REL-02 | C | EP | — | omit priorInternships / minGpa; gpa="abc"; null gpa | malformed-but-JSON | 400 | 500 internal | **Fail** | api:Eligibility…10 | **#34 D11** |
 | TC-ENG-006 | match | C | decision table | — | 3/3 required, nice list empty | nice=[] | 70 | 100 (empty nice adds 30) | **Fail** | api:Match…01 | **#35 D12** |
 | TC-ENG-007 | match | C | EP | — | " java ",SQL vs Java,sql | case/space | 70 (ignore case/space) | 30 (case-sensitive) | **Fail** | api:Match…03 | **#36 D13** |
-| TC-ENG-008 | match | C | BVA | — | 1/4 required | 17.5 | 18 (half up) | 18 | Pass | api:Match…04 | — |
+| TC-ENG-008 | match | C | BVA | — | 1/4 required, a nice-to-have list the student does not match (keeps D12 out of this case) | 17.5 | 18 (half up) | 18 | Pass | api:Match…04 | — |
 | TC-ENG-009 | APP-09 | C | decision table | — | equal score, GPA 2.5/3.9/3.1 | tie | GPA desc → [2,3,1] | ascending → [1,3,2] | **Fail** | api:Rank…02 | **#37 D14** |
 | TC-ENG-010 | APP-09 | C | BVA | — | seats=1, 3 candidates | aboveCut size | 1 id | 2 ids (seats+1) | **Fail** | api:Rank…03 | **#38 D15** |
 | TC-ENG-011 | PERF-02 | N | performance | — | rank 200 candidates ×20 | 200 | p95 ≤ 500 ms | ≈ 4.9 s | **Fail** | perf:engine_rank_latency | **#39 D16** |
@@ -77,7 +77,7 @@ Automated-test keys: `api:ClassName.method` → `tests/api/test_engine_contract.
 | TC-SEC-010 | USR-03 | S | BVA | Valid account | 5 failures with exact username | 5× wrong | locked 15 min | locked | Pass | manual | — |
 | TC-SEC-011 | SEC-01 | U | white-box | — | Create user; inspect stored hash | password | BCrypt salted hash | BCrypt | Pass | (vendor) UserServiceTest | — |
 | TC-SEC-012 | AI-03 | I | security | AI provider configured | Request letter feedback; capture request | — | no name/number/GPA sent | name+number+GPA sent | **Fail** | qa:AiPromptDefectTest.promptCarriesNoPersonalData; ai:test_prompt_properties | **#21 D08** |
-| TC-SEC-013 | USR-05/SEC-05 | I+S | forced-browsing | Recruiter or student logged in | GET /coordinator/reports and /coordinator/reports/scores.csv | other role's URL | 403 access denied | 200, every company's figures; CSV downloads | **Fail** | qa:SecurityAccessTest.recruiterCannotOpenCoordinatorReports; sys:reproduce.d49_reports_open_to_all | **#49 D49** |
+| TC-SEC-013 | USR-05/SEC-05 | I+S | forced-browsing | Recruiter or student logged in | GET /coordinator/reports and /coordinator/reports/scores.csv | other role's URL | 403 access denied | 200, every company's figures; CSV downloads | **Fail** | qa:SecurityAccessTest.recruiterCannotOpenCoordinatorReports; sys:reproduce.d49_reports_open_to_all | **#50 D49** |
 
 ---
 
@@ -103,7 +103,7 @@ Automated-test keys: `api:ClassName.method` → `tests/api/test_engine_contract.
 | TC-REQ-002 | NOT-04/OFF-02 | Spec | — | review | Window consistent | 48h vs 72h contradiction | **Fail** | **#47 D44** |
 | TC-TST-001 | tests | Tests | — | review | Vendor test asserts correct limit | asserts 5 for probation | **Fail** | **#15 D45** |
 | TC-TST-002 | tests | Tests | — | review | Vendor test asserts active count | counts WITHDRAWN as active | **Fail** | **#16 D46** |
-| TC-TST-003 | tests | Tests | — | review | Vendor test asserts a refusal when the Engine is down (REL-01) | asserts eligible = true on a 503 | **Fail** | **#52 D52** |
+| TC-TST-003 | tests | Tests | — | review | Vendor test asserts a refusal when the Engine is down (REL-01) | asserts eligible = true on a 503 | **Fail** | **#53 D52** |
 
 ## Requirement → test traceability (coverage summary)
 

@@ -50,8 +50,13 @@ def call_model(system: str, context: str, temperature: float) -> str:
     req.add_header("Content-Type", "application/json")
     if API_KEY:
         req.add_header("Authorization", "Bearer " + API_KEY)
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode())
+    except urllib.error.HTTPError as ex:
+        # keep the provider's explanation (wrong model name, retired model, rate limit...), never the key
+        detail = ex.read().decode("utf-8", "replace")[:300].replace("\n", " ")
+        raise urllib.error.HTTPError(ex.url, ex.code, f"{ex.reason}: {detail}", ex.headers, None) from None
     return data["choices"][0]["message"]["content"]
 
 
