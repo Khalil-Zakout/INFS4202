@@ -8,7 +8,7 @@
 | #4 | D04 | A suspended company's applications are not frozen | functional | critical | p1 | COM-02 | Khalil Zakout |
 | #17 | D05 | Any authenticated user can view any application (broken access control) | security | critical | p1 | USR-05 | Abdulaziz Debs |
 | #18 | D48 | Any recruiter can download any student's CV and transcript | security | critical | p1 | USR-05 | Abdulaziz Debs |
-| #49 | D49 | Students and recruiters can open the Coordinator reports and export them as CSV | security | critical | p1 | USR-05, SEC-05 | Abdulaziz Debs |
+| #50 | D49 | Students and recruiters can open the Coordinator reports and export them as CSV | security | critical | p1 | USR-05, SEC-05 | Abdulaziz Debs |
 | #19 | D06 | API key and SMTP password are written to the log and shown in plaintext | security | critical | p1 | SEC-04 | Abdulaziz Debs |
 | #20 | D07 | Stored XSS via company name on the postings list | security | critical | p1 | SEC-07 | Abdulaziz Debs |
 | #21 | D08 | Student name, number and GPA are sent to the AI provider | security | critical | p1 | AI-03 | Abdulaziz Debs |
@@ -42,8 +42,8 @@
 | #44 | D35 | List pages are not paginated (Outbox and Postings) | performance | major | p2 | PERF-05 | Monir Skaik |
 | #45 | D36 | Engine rejects an interview of exactly 120 minutes | functional | minor | p3 | INT-02 | Monir Skaik |
 | #46 | D37 | Allowance whole-month count is off at month-end start dates | integration | minor | p3 | OFF-05 | Monir Skaik |
-| #50 | D50 | Engine accepts out-of-range GPA and an unknown standing instead of answering 400 | integration | minor | p3 | REL-02, Requirements section 3 (Errors) | Monir Skaik |
-| #51 | D51 | When the Engine is down, every student is treated as eligible and applications are accepted with match score 0 | integration | critical | p1 | REL-01 | Monir Skaik |
+| #51 | D50 | Engine accepts out-of-range GPA and an unknown standing instead of answering 400 | integration | minor | p3 | REL-02, Requirements section 3 (Errors) | Monir Skaik |
+| #52 | D51 | When the Engine is down, every student is treated as eligible and applications are accepted with match score 0 | integration | critical | p1 | REL-01 | Monir Skaik |
 | #12 | D38 | Searching postings by company is not sorted by deadline | functional | minor | p3 | POS-06 | Khalil Zakout |
 | #13 | D39 | A refused application shows a generic message, not the reason | ui | minor | p3 | USA-01 | Khalil Zakout |
 | #14 | D40 | Recruiter applications list shows dates as MM/dd/yyyy | ui | minor | p3 | USA-02 | Khalil Zakout |
@@ -52,7 +52,7 @@
 | #47 | D44 | Specification: NOT-04 reminder window contradicts OFF-02 | requirements | minor | p3 | NOT-04 | Monir Skaik |
 | #15 | D45 | Vendor test encodes the wrong probation limit | tests | minor | p3 | APP-02 | Khalil Zakout |
 | #16 | D46 | Vendor test counts withdrawn applications as active | tests | minor | p3 | APP-02 | Khalil Zakout |
-| #52 | D52 | Vendor test asserts that an unreachable Engine means eligible | tests | minor | p3 | REL-01 | Monir Skaik |
+| #53 | D52 | Vendor test asserts that an unreachable Engine means eligible | tests | minor | p3 | REL-01 | Monir Skaik |
 | #48 | D43 | Specification: public-holiday rule (INT-02) is untestable and unenforced | requirements | major | p2 | INT-02 | Monir Skaik |
 
 ## Totals

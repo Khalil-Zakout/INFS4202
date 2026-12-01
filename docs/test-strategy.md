@@ -139,18 +139,24 @@ present — so R10 is traceable):
   security, system and AI-evaluation tests). A stray invisible character in those three author e-mails
   means GitHub does not link them to the accounts; every later commit, pull request and issue is linked.
 - **Phase 2 (from 27/11/2026):** every change goes through a **branch and a pull request reviewed and approved
-  by another member** before merge, named `area/short-description` (e.g. `results/engine`,
-  `results/security-ai`, `docs/final-report`). The review checks that each new test names its requirement and
-  designed case, and that each reported defect has a reproduction. See the change log for why we switched.
+  by another member** before merge, named `area/short-description` (`final/qa-update` = PR #49,
+  `results/security-ai` = PR #54, `final/submission` = the final PR). The review checks that each new test names
+  its requirement and designed case, and that each reported defect has a reproduction. See the change log for
+  why we switched. We followed it for PR #49 (approved by Monir); PR #54 was merged by the repository owner
+  without a recorded approval, a deviation we note here rather than hide.
 - **Conventions:** test case IDs `TC-<MODULE>-NNN`; every defect is one GitHub issue that uses the
   template, carries one category + one severity + one priority label, starts its title with a stable code
   (`[D01] ...`) used in the test cases and the report, and is filed by and assigned to the member who
   discovered it (`scripts/file_issues.py`, run by each member from their own account).
-- **CI:** the *Tests* workflow runs the Portal suite on every push. Our defect-reproduction tests are
-  expected to fail until the vendor fixes the defects, so a red run is the expected state; the failing
-  count is tracked in `tests/README.md` and the final report so the numbers match.
-- **Results:** each owner runs their suites with `python tests/run_all.py <suites> --save` and commits the
-  dated output under `docs/results/` through a pull request.
+- **CI:** the *Tests* workflow runs the Portal suite (vendor tests and our `qa/` tests, with JaCoCo) on every
+  pull request and every push to `main`. Our defect-reproduction tests fail until the vendor fixes the
+  defects, so the workflow checks the result against `tests/known-defects.txt` (`tests/portal_results.py --ci`):
+  it passes while the failing tests are exactly the reported defects and fails on any other failure (a
+  regression) or when a listed test starts to pass (a fixed defect to re-test). Until 01/12 the run was simply
+  red on purpose; see the change log.
+- **Results:** suites are run with `python tests/run_all.py <suites> --save` (Portal JUnit:
+  `python tests/portal_results.py --save`) and the dated output is committed under `docs/results/` through a
+  pull request.
 - **Secrets:** API keys are read from environment variables only; `.gitignore` keeps `bin/`, `portal/data/`,
   logs, `*.env` and raw AI answers out of the repository.
 
@@ -166,3 +172,8 @@ present — so R10 is traceable):
 | 27/11/2026 | Added white-box JUnit tests that call the real `PromptBuilder` (`AiPromptDefectTest`). | The Python prompt-property tests check a copy of the shipped prompt; testing the real class is stronger evidence for D08, D32 and D42. |
 | 27/11/2026 | Swept every Coordinator URL with other roles; added D49 (reports open to all) and D50 (Engine accepts an out-of-range GPA). | Re-reading `SecurityConfig` showed `/coordinator/reports` missing from the Coordinator-only rule; a designed case (TC-ENG-004) had failed without an issue. |
 | 27/11/2026 | Made every suite runnable on Windows with one command (`tests/run_all.py`), and made D06/D33 reproducible without a log file or an AI key. | All three members work on Windows; a grader must be able to reproduce each issue from its text alone. |
+| 30/11/2026 | Ran the AI prompt experiment on two free models, `gemini-3.5-flash-lite` (Google AI Studio) and `openai/gpt-oss-20b` (Groq), 20 letters x 3 runs x 2 prompts each; the runner now sends the system and user messages separately. | The models named in our instructions had been retired by the providers (`llama-3.1-8b-instant`, `gemini-2.5-flash`), and some providers reject a request that has no user message. Two models also show whether the result depends on the model. |
+| 01/12/2026 | CI gate: the *Tests* workflow now passes when the failing Portal tests are exactly the reported defects (`tests/known-defects.txt`) and fails on anything else; it runs on pull requests and on `main` only. | A run that is always red cannot tell a new failure from the 16 known ones, and every branch showed "0 of 2 checks passed". The gate keeps the defect tests failing and visible (job summary) while giving a real signal. |
+| 01/12/2026 | Final verification run of every suite on a fresh `--reset`; committed the outputs of `api`, `rank`, `race`, `pages` and the Portal JUnit run (`portal`) under `docs/results/`; fixed the automated test of TC-ENG-008. | The report quoted these numbers but only the security and AI outputs were committed. TC-ENG-008 checks half-up rounding, but its test sent an empty nice-to-have list, so it also hit D12 and failed for the wrong reason. |
+| 01/12/2026 | The AI analysis also reports the largest within-letter spread and the letters whose spread exceeds 10 points; the criterion is unchanged. | AI-09 holds per letter (any two evaluations of the same letter); the mean spread alone cannot show a violation. |
+| 01/12/2026 | Corrected the issue numbers of D49-D52 to #50-#53 in every document. | Pull request #49 took number 49 before those four issues were filed, so the numbers we had planned were one too low. |

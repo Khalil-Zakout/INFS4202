@@ -1,10 +1,16 @@
 name: Tests
+# Runs the Portal's JUnit suite (the vendor's tests and our qa/ defect tests) with coverage, then checks the
+# result against the defects we reported. Our qa/ tests assert the specified behaviour, so they fail on the
+# vendor build; the check passes while the failing tests are exactly tests/known-defects.txt and fails on any
+# other failure (a regression) or when a listed test starts to pass (a defect was fixed).
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 jobs:
   portal:
+    name: Portal tests vs reported defects
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
-      - name: Portal tests
+      - name: Portal tests (vendor suite + our qa/ tests)
         working-directory: portal
         run: bash ./mvnw -B test -Dmaven.test.failure.ignore=true
       - name: Upload test and coverage reports
@@ -24,9 +30,5 @@ jobs:
           path: |
             portal/target/surefire-reports
             portal/target/site/jacoco
-      - name: Fail when a test failed
-        working-directory: portal
-        run: |
-          if grep -lE '<(failure|error)[ >]' target/surefire-reports/TEST-*.xml; then
-            echo "Some tests failed: see the portal-reports artifact."; exit 1
-          fi
+      - name: Failing tests must be exactly the reported defects
+        run: python3 tests/portal_results.py --ci

@@ -1,0 +1,30 @@
+Suite: portal  (cd portal; mvnw test -Dmaven.test.failure.ignore=true; python tests/portal_results.py --save)
+Run by: Khalil Zakout (final verification run with Claude)  on 01/12/2026 06:26
+Machine: Linux 6.18.44-fc-v1045, Python 3.13.18
+Result: FAIL (defects found): the failing tests are exactly the reported defect tests
+------------------------------------------------------------------------
+Portal JUnit run: 163 tests, 147 passed, 16 failed, 0 skipped
+  vendor's own tests : 147 tests, 147 passed, 0 failed
+  our qa/ tests      : 16 tests, 0 passed, 16 failed
+
+Failing tests and the defect each one reproduces:
+   #21 D08  AI-03   qa.AiPromptDefectTest#promptCarriesNoPersonalData
+   #27 D32  AI-10   qa.AiPromptDefectTest#promptDoesNotDiscloseTheShortlistThreshold
+   #31 D42  AI-11   qa.AiPromptDefectTest#workedExampleHasAnIntegerScore
+   #52 D51  REL-01  qa.EngineOutageTest#engineErrorIsNeverTreatedAsAComputedMatchScore
+   #52 D51  REL-01  qa.EngineOutageTest#engineErrorIsNeverTreatedAsEligible
+    #2 D02  OFF-03  qa.PortalDefectTest#fillingThePostingRejectsTheOtherActiveApplications
+   #10 D25  STU-03  qa.PortalDefectTest#loweringGpaBelowTwoSetsProbation
+    #1 D01  APP-04  qa.PortalDefectTest#matchScoreIsNotSharedBetweenStudents
+    #8 D23  OFF-02  qa.PortalDefectTest#offerDeadlineKeepsTheTimeOfDay
+    #7 D22  APP-02  qa.PortalDefectTest#probationStudentLimitIsTwo
+   #11 D26  COM-03  qa.PortalDefectTest#renamingToAnExistingNameInAnotherCaseIsRefused
+    #4 D04  COM-02  qa.PortalDefectTest#suspendedCompanyApplicationsAreFrozen
+    #6 D21  APP-02  qa.PortalDefectTest#withdrawnApplicationsAreNotCountedAsActive
+   #50 D49  USR-05  qa.SecurityAccessTest#recruiterCannotOpenCoordinatorReports
+   #26 D31  SEC-02  qa.SecurityAccessTest#settingsPostWithoutCsrfTokenIsRejected
+   #17 D05  USR-05  qa.SecurityAccessTest#studentCannotOpenAnotherStudentsApplication
+
+Coverage (JaCoCo, all Portal tests): service layer 77.1% of lines and 55.4% of branches; whole Portal 61.1% of lines and 45.2% of branches
+
+Check against tests/known-defects.txt: PASS - the failing tests are exactly the 16 reported defect tests

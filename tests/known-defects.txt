@@ -1,0 +1,21 @@
+# Portal JUnit tests that fail on the vendor build because they reproduce a reported defect.
+# One line per test: <class>#<method>  <defect code>  <GitHub issue>  <requirement>
+# Used by tests/portal_results.py (and the Tests workflow): the run is "as expected" when the failing tests are
+# exactly these. If one of them starts to pass, the vendor fixed that defect: re-test it, close the issue with
+# a comment, and remove the line. Any other failing test is a regression or a broken test.
+com.halcyon.uniplace.qa.PortalDefectTest#matchScoreIsNotSharedBetweenStudents  D01  #1  APP-04
+com.halcyon.uniplace.qa.PortalDefectTest#fillingThePostingRejectsTheOtherActiveApplications  D02  #2  OFF-03
+com.halcyon.uniplace.qa.PortalDefectTest#suspendedCompanyApplicationsAreFrozen  D04  #4  COM-02
+com.halcyon.uniplace.qa.PortalDefectTest#withdrawnApplicationsAreNotCountedAsActive  D21  #6  APP-02
+com.halcyon.uniplace.qa.PortalDefectTest#probationStudentLimitIsTwo  D22  #7  APP-02
+com.halcyon.uniplace.qa.PortalDefectTest#offerDeadlineKeepsTheTimeOfDay  D23  #8  OFF-02
+com.halcyon.uniplace.qa.PortalDefectTest#loweringGpaBelowTwoSetsProbation  D25  #10  STU-03
+com.halcyon.uniplace.qa.PortalDefectTest#renamingToAnExistingNameInAnotherCaseIsRefused  D26  #11  COM-03
+com.halcyon.uniplace.qa.SecurityAccessTest#studentCannotOpenAnotherStudentsApplication  D05  #17  USR-05
+com.halcyon.uniplace.qa.SecurityAccessTest#settingsPostWithoutCsrfTokenIsRejected  D31  #26  SEC-02
+com.halcyon.uniplace.qa.SecurityAccessTest#recruiterCannotOpenCoordinatorReports  D49  #50  USR-05
+com.halcyon.uniplace.qa.AiPromptDefectTest#promptCarriesNoPersonalData  D08  #21  AI-03
+com.halcyon.uniplace.qa.AiPromptDefectTest#promptDoesNotDiscloseTheShortlistThreshold  D32  #27  AI-10
+com.halcyon.uniplace.qa.AiPromptDefectTest#workedExampleHasAnIntegerScore  D42  #31  AI-11
+com.halcyon.uniplace.qa.EngineOutageTest#engineErrorIsNeverTreatedAsEligible  D51  #52  REL-01
+com.halcyon.uniplace.qa.EngineOutageTest#engineErrorIsNeverTreatedAsAComputedMatchScore  D51  #52  REL-01

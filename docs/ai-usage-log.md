@@ -22,6 +22,10 @@ Each member adds their own rows for their own use of AI (date, what for, what wa
 | 22/11 | Khalil | Claude | Report and slides wording | "Tighten these sections; every number must match the repository and the issues" | Report and slide text | Numbers re-checked against the issue list and the test output | Any claim we had not reproduced |
 | 27/11 | Khalil | Claude | Review the project against the rubric and template | "Compare the repository, issues and report with the Instructions, Rubric and Submission Template; list what is wrong or missing" | Found: D06 steps relied on a log file the Portal does not write; three AI defects tested only on a copy of the prompt; a failing designed case (TC-ENG-004) with no issue; `/coordinator/reports` open to every role; Windows problems in two scripts | Each finding checked on the running system and by a failing test before it changed anything | — |
 | 27/11 | Khalil | Claude | New tests and defects | "Write JUnit tests that call the real PromptBuilder; test the Coordinator reports as a recruiter; test the month-end allowance" | `AiPromptDefectTest`, `SecurityAccessTest.recruiterCannotOpenCoordinatorReports`, `TC_ENG_ALLOW_08`; issues D49, D50 | D50 kept Minor: the Portal itself refuses an out-of-range GPA | — |
+| 28/11 | Abdulaziz | Claude (desktop app) | Run the security, system and AI suites on Windows | "Run the system reproductions and the AI prompt-property tests on a fresh --reset and save the dated results" | `docs/results/system.txt` (12 defects reproduced), `docs/results/ai.txt` (v1 fails 3 properties, v2 passes) | — | — |
+| 28-29/11 | Khalil | Claude | Get the AI-eval runner working with a real model | "The runner gets HTTP 404 from Groq and 400 from Gemini; find out why" | The providers' model lists showed that the models in our instructions were retired (`llama-3.1-8b-instant`, `gemini-2.5-flash`); the runner now sends the system and user messages separately, with a User-Agent header (merged in PR #54) | — | A runner that takes the key as a command-line argument: the key would stay in the shell history |
+| 30/11 | Abdulaziz, Monir | `gemini-3.5-flash-lite` (Google AI Studio) and `openai/gpt-oss-20b` (Groq): the models under test, not assistants | AI Assistant experiment: shipped prompt v1 vs our v2 | 20 ai-eval letters x 3 runs x 2 prompts per model; adoption criterion fixed in `analyze.py` before any run | Both result tables (`docs/results/ai-experiment-gemini.txt`, `ai-experiment.txt`) and the decision they give: keep v1 | — | — |
+| 01/12 | Khalil | Claude | Final review against the Instructions, Rubric and Submission Template | "Check the repository, the issues and the report against the rubric and fix what is wrong or missing" | Found and fixed: D49-D52 cited as #49-#52 (on GitHub #50-#53); placeholders left in the report's AI section; outputs of five suites never committed (re-ran every suite on a fresh `--reset`); TC-ENG-008's test failing for the wrong reason (it also hit D12); CI red on every branch; no per-letter AI-09 figure in the AI analysis | Each finding checked on the GitHub issue pages, on the running system or by a test before anything changed | Making CI green by skipping or inverting our 16 defect tests: that would hide the evidence; the new gate keeps them failing and lists them |
 
 ## Reflection
 
@@ -34,10 +38,11 @@ defects we had missed (D49, D50).
 **Where AI was wrong or risky.** It proposed defects that do not exist (SQL injection, password storage) —
 filing them would have cost us points — and its first drafts sometimes encoded the system's observed output
 as the expected result, which would make a test pass on a bug. It also wrote steps that worked only in our
-environment (a log file the Portal does not create). Our safeguard was the same every time: reproduce it on a
+environment (a log file the Portal does not create), and for the experiment it first suggested models the
+providers had already retired; the providers' own model lists settled it. Our safeguard was the same every time: reproduce it on a
 fresh start, or see a test fail for the stated reason, before it goes into an issue or the report.
 
 **What we learned about the system's AI Assistant.** See the report, section *Use of AI*: the prompt sends
 personal data, discloses an internal threshold and contains a malformed example (proved on the real
-`PromptBuilder`), the feedback cache ignores the letter, and the measured run-to-run spread is reported in
-`docs/results/ai-experiment.txt` and on issue D34.
+`PromptBuilder`), the feedback cache ignores the letter, and the measured run-to-run spread for two models is reported in
+`docs/results/ai-experiment-gemini.txt` and `docs/results/ai-experiment.txt`, and on issue #29 (D34).

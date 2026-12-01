@@ -125,8 +125,9 @@ class Match(unittest.TestCase):
         self.assertEqual(70, r.json["score"], f"case/space-insensitive match expected: {r.text}")
 
     def test_TC_ENG_MATCH_04_half_rounds_up(self):
-        # 1/4 required = 17.5 -> 18.
-        self.assertEqual(18, call("/match", match(["Java"], ["Java", "SQL", "Spring", "Docker"], [])).json["score"])
+        # 1/4 required = 17.5 -> 18. The nice-to-have list is not empty (the student has none of it), so this
+        # case checks the rounding rule alone; an empty list would add the D12 defect's 30 points (48).
+        self.assertEqual(18, call("/match", match(["Java"], ["Java", "SQL", "Spring", "Docker"], ["Kotlin"])).json["score"])
 
     def test_TC_ENG_MATCH_05_partial_required_and_nice(self):
         self.assertEqual(50, call("/match", match(["Java", "Git"], ["Java", "SQL"], ["Git", "Docker"])).json["score"])
